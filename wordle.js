@@ -6,6 +6,12 @@ async function init() {
     let currentWord = '';
     let currentRow = 0;
 
+    const response = await fetch('https://words.dev-apis.com/word-of-the-day');
+    const responseObj = await response.json();
+    const word = responseObj.word.toUpperCase();
+    setLoading(false);
+
+
     function addLetter(letter) {
         if(currentWord.length < ANSWER_LENGTH) {
             currentWord += letter;
@@ -26,6 +32,7 @@ async function init() {
             return;
         }
 
+
         currentRow++;
         currentWord = '';
     }
@@ -36,7 +43,6 @@ async function init() {
     document.addEventListener('keydown', function handleKeyPress(event) {
         const action = event.key;
 
-        console.log(action);
         if (action === 'Enter') {
             commit();
         } else if (action === 'Backspace') {
@@ -54,4 +60,7 @@ function isletter(letter) {
     return /^[a-zA-Z]$/.test(letter);
 }
 
+function setLoading(isLoading) {
+    loading.classList.toggle('show', isLoading);
+}
 init();

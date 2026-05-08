@@ -64,16 +64,17 @@ body {
     color: #fff;
 }
 
-.hidden {
-    visibility: hidden;
-}
-
 .info-bar {
+    visibility: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
     text-align: center;
     margin-top: 20px;
+}
+
+.show {
+    visibility: visible;
 }
 
 .spiral {
